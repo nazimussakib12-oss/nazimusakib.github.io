@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Md. Nazimus Sakib — IPE, BUET</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f2ec;
+  --surface:#ede9e1;
+  --ink:#1a1814;
+  --ink2:#4a4640;
+  --ink3:#8a8480;
+  --gold:#b8860b;
+  --gold-lt:#f0e6c8;
+  --blue:#1a3a5c;
+  --blue-lt:#dce8f5;
+  --border:#d8d2c8;
+  --card:#ffffff;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Syne',sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  font-weight:400;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1rem 5vw;
+  background:rgba(245,242,236,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;letter-spacing:0.12em;
+  color:var(--gold);text-decoration:none;font-weight:500;
+}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+  font-size:12px;letter-spacing:0.08em;
+  color:var(--ink3);text-decoration:none;
+  text-transform:uppercase;font-weight:500;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--ink)}
+.nav-badge{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;padding:.3rem .8rem;
+  background:var(--gold-lt);color:var(--gold);
+  border:1px solid var(--gold);border-radius:2px;
+  letter-spacing:.06em;
+}
+
+/* ── LAYOUT ── */
+.wrap{max-width:960px;margin:0 auto;padding:0 5vw}
+section{padding:7rem 5vw}
+section.alt{background:var(--surface)}
+
+.label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--gold);
+  display:flex;align-items:center;gap:.8rem;
+  margin-bottom:2.5rem;
+}
+.label::before{
+  content:'';display:block;
+  width:2rem;height:1px;background:var(--gold);
+}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  justify-content:flex-end;padding-bottom:6rem;padding-top:8rem;
+  position:relative;overflow:hidden;
+}
+.hero-bg-text{
+  position:absolute;right:-2vw;top:50%;transform:translateY(-50%);
+  font-family:'Syne',sans-serif;font-size:18vw;font-weight:800;
+  color:rgba(26,24,20,0.04);line-height:1;
+  pointer-events:none;user-select:none;white-space:nowrap;
+  letter-spacing:-.02em;
+}
+.hero-tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;letter-spacing:.15em;color:var(--gold);
+  margin-bottom:1.2rem;
+  display:flex;align-items:center;gap:.8rem;
+}
+.hero-tag::before{content:'';width:2rem;height:1px;background:var(--gold)}
+h1.hero-name{
+  font-family:'Instrument Serif',serif;
+  font-size:clamp(3.2rem,8vw,6.5rem);
+  font-weight:400;line-height:1.05;
+  letter-spacing:-.02em;
+  margin-bottom:.4rem;
+}
+h1.hero-name em{
+  font-style:italic;color:var(--gold);
+}
+.hero-role{
+  font-size:1.1rem;color:var(--ink2);
+  font-weight:400;margin:.5rem 0 2rem;
+  max-width:560px;
+}
+.hero-meta{
+  display:flex;gap:2rem;flex-wrap:wrap;
+  margin-bottom:2.5rem;
+}
+.meta-item{
+  display:flex;flex-direction:column;
+}
+.meta-val{
+  font-size:1.8rem;font-weight:700;color:var(--ink);
+  font-family:'Instrument Serif',serif;
+  line-height:1;
+}
+.meta-key{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:.12em;
+  color:var(--ink3);text-transform:uppercase;
+  margin-top:.2rem;
+}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+.btn{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  padding:.8rem 2rem;border-radius:2px;
+  text-decoration:none;font-weight:500;
+  transition:all .2s;cursor:pointer;border:none;display:inline-block;
+}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:var(--ink);color:#fff}
+.btn-outline{background:transparent;color:var(--ink2);border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--ink);color:var(--ink)}
+.hero-contact{
+  display:flex;gap:1.5rem;flex-wrap:wrap;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;color:var(--ink3);
+}
+.hero-contact a{color:var(--ink3);text-decoration:none}
+.hero-contact a:hover{color:var(--gold)}
+
+/* ── ABOUT ── */
+.about-grid{
+  display:grid;grid-template-columns:1.6fr 1fr;
+  gap:4rem;align-items:start;
+}
+.about-text h2{
+  font-family:'Instrument Serif',serif;
+  font-size:2.2rem;line-height:1.2;
+  margin-bottom:1.5rem;letter-spacing:-.01em;
+}
+.about-text h2 em{color:var(--gold);font-style:italic}
+.about-text p{
+  color:var(--ink2);font-size:.95rem;
+  margin-bottom:1rem;line-height:1.8;
+}
+.about-aside{display:flex;flex-direction:column;gap:1.2rem}
+.pill-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:1.2rem 1.4rem;border-radius:4px;
+}
+.pill-card-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:.14em;
+  color:var(--ink3);text-transform:uppercase;
+  margin-bottom:.5rem;
+}
+.pill-card-val{
+  font-weight:700;font-size:1.1rem;color:var(--ink);
+}
+.pill-card-val span{color:var(--gold)}
+.interest-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.itag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;padding:.3rem .8rem;
+  background:var(--gold-lt);color:var(--gold);
+  border:1px solid rgba(184,134,11,.3);
+  border-radius:2px;letter-spacing:.04em;
+}
+
+/* ── SKILLS ── */
+.skills-container{
+  display:grid;grid-template-columns:1fr 1fr;gap:3rem;
+}
+.skill-col h3{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--blue);margin-bottom:1.5rem;
+  padding-bottom:.6rem;border-bottom:2px solid var(--blue-lt);
+}
+.tech-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1rem;
+}
+.tech-item{
+  background:var(--card);border:1px solid var(--border);
+  padding:1rem 1.2rem;border-radius:4px;
+  transition:border-color .2s,transform .2s;
+}
+.tech-item:hover{border-color:var(--gold);transform:translateY(-2px)}
+.tech-name{font-weight:600;font-size:.88rem;color:var(--ink)}
+.tech-type{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;color:var(--ink3);margin-top:.2rem;
+}
+.tech-bar{height:2px;background:var(--border);margin-top:.8rem;border-radius:2px;overflow:hidden}
+.tech-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--blue));border-radius:2px}
+.soft-list{display:flex;flex-direction:column;gap:1rem}
+.soft-item{
+  display:flex;align-items:center;gap:1rem;
+  padding:1rem 1.2rem;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:4px;
+}
+.soft-icon{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--gold-lt);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;flex-shrink:0;
+}
+.soft-name{font-weight:600;font-size:.9rem}
+.soft-sub{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink3)}
+
+/* ── PROJECTS ── */
+.projects-grid{
+  display:grid;grid-template-columns:1fr;gap:1.5rem;
+}
+.proj-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:4px;padding:2rem 2.2rem;
+  display:grid;grid-template-columns:1fr auto;
+  gap:1rem;transition:border-color .2s,box-shadow .2s;
+  position:relative;overflow:hidden;
+}
+.proj-card::after{
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:3px;background:var(--gold);opacity:0;
+  transition:opacity .2s;
+}
+.proj-card:hover{border-color:rgba(184,134,11,.4);box-shadow:0 4px 24px rgba(0,0,0,.06)}
+.proj-card:hover::after{opacity:1}
+.proj-type{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;
+}
+.proj-title{
+  font-family:'Instrument Serif',serif;
+  font-size:1.3rem;margin-bottom:.8rem;letter-spacing:-.01em;
+}
+.proj-desc{font-size:.9rem;color:var(--ink2);line-height:1.75;margin-bottom:1.2rem}
+.proj-impact{
+  background:var(--gold-lt);border:1px solid rgba(184,134,11,.25);
+  border-radius:3px;padding:.6rem 1rem;
+  font-size:.82rem;color:var(--gold);
+  font-weight:600;margin-bottom:1.2rem;
+  display:flex;align-items:flex-start;gap:.5rem;
+}
+.proj-stack{display:flex;flex-wrap:wrap;gap:.4rem}
+.stag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;padding:.25rem .7rem;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:2px;color:var(--ink2);
+}
+.proj-num{
+  font-family:'Instrument Serif',serif;
+  font-size:4rem;font-weight:400;
+  color:rgba(26,24,20,.06);line-height:1;
+  align-self:start;
+  white-space:nowrap;letter-spacing:-.02em;
+}
+
+/* ── EXPERIENCE ── */
+.exp-timeline{
+  position:relative;padding-left:2.5rem;
+}
+.exp-timeline::before{
+  content:'';position:absolute;left:0;top:6px;bottom:24px;
+  width:1px;background:var(--border);
+}
+.exp-item{
+  position:relative;margin-bottom:3rem;
+}
+.exp-dot{
+  position:absolute;left:-2.87rem;top:6px;
+  width:10px;height:10px;border-radius:50%;
+  background:var(--gold);border:2px solid var(--bg);
+}
+.exp-date{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;color:var(--ink3);
+  letter-spacing:.08em;margin-bottom:.5rem;
+}
+.exp-title{
+  font-size:1.1rem;font-weight:700;margin-bottom:.2rem;
+}
+.exp-org{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;color:var(--gold);letter-spacing:.06em;
+  margin-bottom:1rem;
+}
+.exp-points{display:flex;flex-direction:column;gap:.5rem}
+.exp-point{
+  font-size:.9rem;color:var(--ink2);line-height:1.7;
+  display:flex;gap:.8rem;align-items:flex-start;
+}
+.exp-point::before{
+  content:'→';color:var(--gold);flex-shrink:0;margin-top:.05rem;
+}
+
+/* ── ACHIEVEMENTS ── */
+.ach-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;
+}
+.ach-card{
+  background:var(--card);border:1px solid var(--border);
+  padding:1.8rem;border-radius:4px;text-align:center;
+  transition:border-color .2s,transform .2s;
+}
+.ach-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.ach-icon{font-size:2rem;margin-bottom:1rem}
+.ach-title{font-weight:700;font-size:.95rem;margin-bottom:.4rem}
+.ach-sub{font-size:.82rem;color:var(--ink3)}
+
+/* ── GOALS ── */
+.goals-wrap{
+  background:var(--ink);color:#f5f2ec;
+  padding:3.5rem;border-radius:4px;
+  position:relative;overflow:hidden;
+}
+.goals-wrap::before{
+  content:'PhD';
+  position:absolute;right:-1rem;bottom:-2rem;
+  font-family:'Syne',sans-serif;font-size:12rem;font-weight:800;
+  color:rgba(255,255,255,.04);line-height:1;
+  pointer-events:none;
+}
+.goals-quote{
+  font-family:'Instrument Serif',serif;
+  font-size:1.7rem;font-style:italic;
+  line-height:1.5;margin-bottom:2rem;
+  letter-spacing:-.01em;
+}
+.goals-quote strong{font-style:normal;color:var(--gold)}
+.goals-body{
+  font-size:.92rem;color:rgba(245,242,236,.65);
+  line-height:1.8;margin-bottom:2rem;max-width:600px;
+}
+.goals-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:1rem;
+}
+.goal-item{
+  display:flex;gap:.8rem;align-items:flex-start;
+  font-size:.88rem;color:rgba(245,242,236,.75);
+}
+.goal-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--gold);flex-shrink:0;margin-top:.45rem;
+}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--ink);color:rgba(245,242,236,.5);
+  padding:2.5rem 5vw;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:1rem;
+}
+.footer-logo{
+  font-family:'JetBrains Mono',monospace;
+  font-size:13px;color:var(--gold);font-weight:500;letter-spacing:.08em;
+}
+.footer-links{
+  display:flex;gap:2rem;list-style:none;
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+}
+.footer-links a{color:rgba(245,242,236,.4);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--gold)}
+
+hr.div{border:none;border-top:1px solid var(--border);max-width:960px;margin:0 auto}
+
+/* ── ANIM ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero-tag,.hero-name,.hero-role,.hero-meta,.hero-cta,.hero-contact{
+  opacity:0;animation:fadeUp .7s ease forwards;
+}
+.hero-tag{animation-delay:.1s}
+.hero-name{animation-delay:.2s}
+.hero-role{animation-delay:.3s}
+.hero-meta{animation-delay:.4s}
+.hero-cta{animation-delay:.5s}
+.hero-contact{animation-delay:.6s}
+
+@media(max-width:700px){
+  .about-grid,.skills-container,.ach-grid,.goals-grid{grid-template-columns:1fr}
+  .tech-grid{grid-template-columns:1fr}
+  .proj-card{grid-template-columns:1fr}
+  .proj-num{display:none}
+  .nav-links,.nav-badge{display:none}
+  .goals-wrap{padding:2rem}
+  .goals-quote{font-size:1.3rem}
+  footer{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">MNS · IPE · BUET</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#goals">Goals</a></li>
+  </ul>
+  <span class="nav-badge">CGPA 3.64 / 4.00</span>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section id="hero" class="wrap">
+  <div class="hero-bg-text" aria-hidden="true">SAKIB</div>
+
+  <p class="hero-tag">Industrial &amp; Production Engineering · BUET</p>
+
+  <h1 class="hero-name">
+    Md. Nazimus<br><em>Sakib</em>
+  </h1>
+
+  <p class="hero-role">
+    Engineer, researcher, and builder — blending Operations Research, Machine Learning, and Industrial Systems to design smarter manufacturing solutions.
+  </p>
+
+  <div class="hero-meta">
+    <div class="meta-item">
+      <span class="meta-val">3<span style="font-size:1rem;color:var(--ink3)">rd</span></span>
+      <span class="meta-key">Year at BUET</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-val">3.64</span>
+      <span class="meta-key">CGPA / 4.00</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-val">4+</span>
+      <span class="meta-key">Projects</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-val">PhD</span>
+      <span class="meta-key">Goal Abroad</span>
+    </div>
+  </div>
+
+  <div class="hero-cta">
+    <a href="#projects" class="btn btn-gold">View Projects</a>
+    <a href="#experience" class="btn btn-outline">Experience</a>
+    <a href="#goals" class="btn btn-outline">Research Goals</a>
+  </div>
+
+  <div class="hero-contact">
+    <a href="mailto:nazimus@example.com">nazimus@example.com</a>
+    <a href="https://linkedin.com/in/nazimusakib" target="_blank">LinkedIn</a>
+    <a href="https://github.com/nazimusakib" target="_blank">GitHub</a>
+    <span>Dhaka, Bangladesh</span>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<section id="about">
+  <div class="wrap">
+    <div class="label">About Me</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <h2>Engineering systems,<br><em>driven by data.</em></h2>
+        <p>
+          I am Md. Nazimus Sakib, a 3rd-year Industrial and Production Engineering (IPE) student at Bangladesh University of Engineering and Technology (BUET) — consistently maintaining a CGPA of 3.64/4.00. I am passionate about using intelligent systems and mathematical optimization to solve real-world manufacturing and industrial problems.
+        </p>
+        <p>
+          My academic focus spans Operations Research, Decision Analysis, and Machine Learning. I enjoy building things that work — from real-time computer vision systems for fabric defect detection to automated sorting solutions deployed in live production environments. I believe the most impactful engineering happens at the intersection of theory and hands-on execution.
+        </p>
+        <p>
+          I am currently preparing for graduate research opportunities abroad, seeking a PhD that lets me contribute to the future of intelligent manufacturing and industrial optimization.
+        </p>
+        <div class="interest-tags">
+          <span class="itag">Operations Research</span>
+          <span class="itag">Decision Analysis</span>
+          <span class="itag">Machine Learning</span>
+          <span class="itag">Computer Vision</span>
+          <span class="itag">Smart Manufacturing</span>
+          <span class="itag">Optimization</span>
+        </div>
+      </div>
+      <div class="about-aside">
+        <div class="pill-card">
+          <div class="pill-card-label">University</div>
+          <div class="pill-card-val">BUET</div>
+        </div>
+        <div class="pill-card">
+          <div class="pill-card-label">Department</div>
+          <div class="pill-card-val" style="font-size:.95rem">Industrial &amp; Production Engineering</div>
+        </div>
+        <div class="pill-card">
+          <div class="pill-card-label">CGPA</div>
+          <div class="pill-card-val"><span>3.64</span> / 4.00</div>
+        </div>
+        <div class="pill-card">
+          <div class="pill-card-label">Research Interests</div>
+          <div class="pill-card-val" style="font-size:.85rem;font-weight:500;color:var(--ink2);line-height:1.5">OR · ML · Industrial AI · Optimization</div>
+        </div>
+        <div class="pill-card">
+          <div class="pill-card-label">Goal</div>
+          <div class="pill-card-val" style="font-size:.9rem">PhD Abroad 🎓</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- ═══════════════ SKILLS ═══════════════ -->
+<section id="skills" class="alt">
+  <div class="wrap">
+    <div class="label">Skills</div>
+    <div class="skills-container">
+
+      <div class="skill-col">
+        <h3>Technical Skills</h3>
+        <div class="tech-grid">
+          <div class="tech-item">
+            <div class="tech-name">Python</div>
+            <div class="tech-type">Programming · Data · ML</div>
+            <div class="tech-bar"><div class="tech-fill" style="width:80%"></div></div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-name">YOLOv8</div>
+            <div class="tech-type">Computer Vision · Thesis</div>
+            <div class="tech-bar"><div class="tech-fill" style="width:70%"></div></div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-name">MATLAB</div>
+            <div class="tech-type">Engineering Analysis</div>
+            <div class="tech-bar"><div class="tech-fill" style="width:65%"></div></div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-name">Arduino / RPi</div>
+            <div class="tech-type">Embedded Systems</div>
+            <div class="tech-bar"><div class="tech-fill" style="width:72%"></div></div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-name">AutoCAD</div>
+            <div class="tech-type">2D Design · Layout</div>
+            <div class="tech-bar"><div class="tech-fill" style="width:68%"></div></div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-name">SolidWorks</div>
+            <div class="tech-type">3D Modelling · Design</div>
+            <div class="tech-bar"><div class="tech-fill" style="width:60%"></div></div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-name">CATIA</div>
+            <div class="tech-type">Product Engineering</div>
+            <div class="tech-bar"><div class="tech-fill" style="width:55%"></div></div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-name">MS Excel</div>
+            <div class="tech-type">Data · Analysis · Reports</div>
+            <div class="tech-bar"><div class="tech-fill" style="width:82%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-col">
+        <h3>Soft Skills</h3>
+        <div class="soft-list">
+          <div class="soft-item">
+            <div class="soft-icon">&#128081;</div>
+            <div>
+              <div class="soft-name">Leadership</div>
+              <div class="soft-sub">Team guidance · Decision-making · Accountability</div>
+            </div>
+          </div>
+          <div class="soft-item">
+            <div class="soft-icon">&#129309;</div>
+            <div>
+              <div class="soft-name">Teamwork &amp; Collaboration</div>
+              <div class="soft-sub">Cross-functional work · Peer support · Shared goals</div>
+            </div>
+          </div>
+          <div class="soft-item">
+            <div class="soft-icon">&#129504;</div>
+            <div>
+              <div class="soft-name">Problem Solving</div>
+              <div class="soft-sub">Analytical thinking · Root cause analysis</div>
+            </div>
+          </div>
+          <div class="soft-item">
+            <div class="soft-icon">&#128200;</div>
+            <div>
+              <div class="soft-name">Project Management</div>
+              <div class="soft-sub">Planning · Execution · Reporting</div>
+            </div>
+          </div>
+          <div class="soft-item">
+            <div class="soft-icon">&#127891;</div>
+            <div>
+              <div class="soft-name">Research Mindset</div>
+              <div class="soft-sub">Literature review · Hypothesis-driven · Detail-oriented</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- ═══════════════ PROJECTS ═══════════════ -->
+<section id="projects">
+  <div class="wrap">
+    <div class="label">Projects</div>
+    <div class="projects-grid">
+
+      <!-- Thesis -->
+      <div class="proj-card">
+        <div>
+          <div class="proj-type">Thesis Research · Ongoing</div>
+          <div class="proj-title">Fabric Defect Detection System Using Computer Vision</div>
+          <p class="proj-desc">
+            Developing a real-time automated inspection system for garment-sector quality control. Trained a YOLOv8 model to identify fabric defects — including holes, stains, and weaving errors — with high detection accuracy. Integrated the system with a Raspberry Pi for edge deployment on production lines, enabling low-cost, scalable quality assurance without human inspectors.
+          </p>
+          <div class="proj-impact">&#9889; Impact: Automates defect identification in real time, reducing inspection cost and human error in textile manufacturing.</div>
+          <div class="proj-stack">
+            <span class="stag">Python</span>
+            <span class="stag">YOLOv8</span>
+            <span class="stag">Raspberry Pi</span>
+            <span class="stag">Computer Vision</span>
+            <span class="stag">Deep Learning</span>
+            <span class="stag">OpenCV</span>
+          </div>
+        </div>
+        <div class="proj-num">01</div>
+      </div>
+
+      <!-- Fog Detection -->
+      <div class="proj-card">
+        <div>
+          <div class="proj-type">Academic Project · Embedded Systems</div>
+          <div class="proj-title">Arduino-Based Real-Time Fog Detection System</div>
+          <p class="proj-desc">
+            Designed and built a smart fog monitoring device using Arduino, an MQ-series sensor, and automated alert logic. The system continuously measures visibility levels and triggers real-time safety signals — applicable in highway monitoring, aviation grounds, and industrial zones. Programmed sensor calibration routines and a threshold-based response system.
+          </p>
+          <div class="proj-impact">&#9889; Impact: Enables proactive safety automation in low-visibility environments with low-cost hardware.</div>
+          <div class="proj-stack">
+            <span class="stag">Arduino</span>
+            <span class="stag">Sensor Integration</span>
+            <span class="stag">Safety Automation</span>
+            <span class="stag">Embedded C</span>
+            <span class="stag">IoT</span>
+          </div>
+        </div>
+        <div class="proj-num">02</div>
+      </div>
+
+      <!-- Firefighting device -->
+      <div class="proj-card">
+        <div>
+          <div class="proj-type">Product Design · Engineering</div>
+          <div class="proj-title">Multi-Hose Firefighting Device — Design &amp; Analysis</div>
+          <p class="proj-desc">
+            Led the full product design lifecycle for a multi-nozzle firefighting attachment intended for urban fire response units. Conducted systematic material selection using weighted property indices, performed detailed cost analysis, and executed sensitivity analysis to evaluate design robustness under varying material and cost assumptions. Delivered a structured engineering report with CAD models.
+          </p>
+          <div class="proj-impact">&#9889; Impact: Demonstrated how structured decision analysis improves design quality and reduces procurement risk.</div>
+          <div class="proj-stack">
+            <span class="stag">SolidWorks</span>
+            <span class="stag">Material Selection</span>
+            <span class="stag">Cost Analysis</span>
+            <span class="stag">Sensitivity Analysis</span>
+            <span class="stag">CATIA</span>
+          </div>
+        </div>
+        <div class="proj-num">03</div>
+      </div>
+
+      <!-- Facility layout (from internship) -->
+      <div class="proj-card">
+        <div>
+          <div class="proj-type">Industrial Engineering · Applied</div>
+          <div class="proj-title">Automated Sorting &amp; Layout Optimization at Rahimafrozz Battery Ltd.</div>
+          <p class="proj-desc">
+            During an industrial training placement, designed a weight-based automated sorting system to streamline the battery packing process. The solution replaced manual sorting steps, directly reducing required manpower and improving throughput consistency. Also independently proposed a revised facility layout to minimize material handling distance and improve workflow continuity across production stations.
+          </p>
+          <div class="proj-impact">&#9889; Impact: Reduced manual sorting manpower and improved production line efficiency in a live manufacturing setting.</div>
+          <div class="proj-stack">
+            <span class="stag">Facility Layout</span>
+            <span class="stag">Automation</span>
+            <span class="stag">Process Design</span>
+            <span class="stag">Operations Analysis</span>
+            <span class="stag">AutoCAD</span>
+          </div>
+        </div>
+        <div class="proj-num">04</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- ═══════════════ EXPERIENCE ═══════════════ -->
+<section id="experience" class="alt">
+  <div class="wrap">
+    <div class="label">Experience</div>
+    <div class="exp-timeline">
+
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <div class="exp-date">2024 · Industrial Training</div>
+        <div class="exp-title">Industrial Trainee</div>
+        <div class="exp-org">Rahimafrozz Battery Ltd. · Dhaka, Bangladesh</div>
+        <div class="exp-points">
+          <div class="exp-point">Observed and documented the full battery production cycle — from raw material intake to final assembly and quality testing.</div>
+          <div class="exp-point">Independently designed a weight-based automated sorting system, eliminating the need for manual sorting at the packing stage and reducing manpower requirements.</div>
+          <div class="exp-point">Proposed an improved facility layout using systematic layout planning (SLP) principles to minimize material handling distance and enhance line flow.</div>
+          <div class="exp-point">Produced a technical report with layout diagrams, process observations, and improvement recommendations presented to department supervisors.</div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <div class="exp-date">2022 – Present · Academic</div>
+        <div class="exp-title">Undergraduate Researcher &amp; Student</div>
+        <div class="exp-org">Dept. of Industrial &amp; Production Engineering, BUET</div>
+        <div class="exp-points">
+          <div class="exp-point">Maintaining a CGPA of 3.64/4.00 while pursuing a research-active undergraduate program in IPE.</div>
+          <div class="exp-point">Conducting thesis research on automated fabric defect detection using deep learning and edge computing.</div>
+          <div class="exp-point">Completed coursework in Operations Research, Production Planning, Quality Engineering, Engineering Economics, and Decision Analysis.</div>
+          <div class="exp-point">Actively building independent skills in Python, YOLOv8, and embedded systems outside of coursework requirements.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- ═══════════════ ACHIEVEMENTS ═══════════════ -->
+<section id="achievements">
+  <div class="wrap">
+    <div class="label">Highlights &amp; Achievements</div>
+    <div class="ach-grid">
+      <div class="ach-card">
+        <div class="ach-icon">&#127941;</div>
+        <div class="ach-title">Strong Academic Record</div>
+        <div class="ach-sub">CGPA 3.64/4.00 at BUET — one of Asia's top engineering universities</div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon">&#128300;</div>
+        <div class="ach-title">Live Industry Impact</div>
+        <div class="ach-sub">Delivered a working automated sorting system deployed in an active manufacturing plant</div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon">&#129302;</div>
+        <div class="ach-title">Research-Grade Thesis</div>
+        <div class="ach-sub">Building a deep learning vision system for textile QC using YOLOv8 + Raspberry Pi</div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon">&#128187;</div>
+        <div class="ach-title">Multi-Domain Builder</div>
+        <div class="ach-sub">Skilled across software (Python/ML), hardware (Arduino/RPi), and CAD (AutoCAD/SolidWorks)</div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon">&#127758;</div>
+        <div class="ach-title">PhD-Track Ambition</div>
+        <div class="ach-sub">Actively preparing for graduate research applications at top universities in the US, EU, and beyond</div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon">&#128202;</div>
+        <div class="ach-title">End-to-End Projects</div>
+        <div class="ach-sub">4+ projects spanning design, analysis, ML, embedded systems, and operations engineering</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- ═══════════════ GOALS ═══════════════ -->
+<section id="goals">
+  <div class="wrap">
+    <div class="label">Career Goals</div>
+    <div class="goals-wrap">
+      <p class="goals-quote">
+        My goal is to earn a <strong>fully-funded PhD</strong> at a leading research university — pushing the boundaries of <strong>intelligent manufacturing</strong> through operations research and machine learning.
+      </p>
+      <p class="goals-body">
+        I want to contribute to research that makes industrial systems smarter, leaner, and more humane. Whether it is optimizing supply chains, building real-time quality control systems, or developing decision models for complex manufacturing environments — I am driven by problems where rigorous engineering meets real-world impact. I see a PhD not as an endpoint, but as the foundation for a career in research, academia, or applied industrial innovation.
+      </p>
+      <div class="goals-grid">
+        <div class="goal-item"><div class="goal-dot"></div>Complete a publishable undergraduate thesis on fabric defect detection using ML</div>
+        <div class="goal-item"><div class="goal-dot"></div>Apply for MS/PhD programs in IE, OR, or related fields in the US, Europe, or Canada</div>
+        <div class="goal-item"><div class="goal-dot"></div>Secure a fully-funded PhD with a research assistantship in a relevant lab</div>
+        <div class="goal-item"><div class="goal-dot"></div>Contribute to at least one peer-reviewed research publication before graduation</div>
+        <div class="goal-item"><div class="goal-dot"></div>Build deep expertise in optimization, ML for manufacturing, and decision science</div>
+        <div class="goal-item"><div class="goal-dot"></div>Collaborate with an advisor whose research aligns with intelligent industrial systems</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <span class="footer-logo">Md. Nazimus Sakib · IPE, BUET</span>
+  <ul class="footer-links">
+    <li><a href="mailto:nazimus@example.com">Email</a></li>
+    <li><a href="https://linkedin.com/in/nazimusakib" target="_blank">LinkedIn</a></li>
+    <li><a href="https://github.com/nazimusakib" target="_blank">GitHub</a></li>
+  </ul>
+  <span style="font-family:'JetBrains Mono',monospace;font-size:11px">© 2025</span>
+</footer>
+
+<script>
+const els = document.querySelectorAll('.proj-card,.tech-item,.soft-item,.ach-card,.exp-item,.pill-card');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.style.opacity='1';
+      e.target.style.transform='translateY(0)';
+    }
+  });
+},{threshold:0.08});
+els.forEach(el => {
+  el.style.opacity='0';
+  el.style.transform='translateY(18px)';
+  el.style.transition='opacity .55s ease, transform .55s ease';
+  io.observe(el);
+});
+</script>
+</body>
+</html>
